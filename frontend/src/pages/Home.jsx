@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import corn from '../assets/corn.png';
 
 const groups = [
   { icon: '👩‍🌾', title: 'Farmers', text: 'List produce, manage availability and connect with buyers.' },
@@ -34,12 +35,9 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hero-visual" aria-hidden="true">
-            <div className="hero-circle">
-              <span>🥬</span><span>🍅</span><span>🥕</span>
+            <div className="hero-image">
+              <img src={corn} alt="Young corn plants growing at sunset" />
             </div>
-            <p className="hero-caption">Fresh • Local • Direct</p>
-          </div>
         </div>
       </section>
 
