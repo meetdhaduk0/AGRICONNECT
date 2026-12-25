@@ -81,4 +81,33 @@ const resubmitVerification = asyncHandler(async (req, res) => {
 
   res.json({ success: true, message: 'Verification request sent to admin', user });
 });
-module.exports = { register, login, getMe, resubmitVerification };
+
+// PATCH /api/auth/profile   body: { name?, phone?, address?, farm? }
+// Email, role and verification status can never be changed here
+const updateProfile = asyncHandler(async (req, res) => {
+  const user = req.user;
+  const { name, phone, address, farm } = req.body || {};
+
+  if (name !== undefined && String(name).trim() !== user.name) {
+    // The admin approved this name, so a verified farmer cannot change it
+    if (user.role === 'farmer' && user.verificationStatus === 'approved') {
+      res.status(400);
+      throw new Error('Verified farmers cannot change their name. Contact the admin.');
+    }
+    user.name = name;
+  }
+  if (phone !== undefined) user.phone = phone;
+  if (address) {
+    const { city, state, pincode } = address;
+    user.address = { city, state, pincode: pincode || undefined };
+  }
+  if (farm && user.role === 'farmer') {
+    const { name: farmName, sizeAcres, mainCrops, about } = farm;
+    user.farm = { name: farmName, sizeAcres: sizeAcres === '' ? undefined : sizeAcres, mainCrops, about };
+  }
+
+  await user.save();
+  res.json({ success: true, message: 'Profile saved', user });
+});
+
+module.exports = { register, login, getMe, resubmitVerification, updateProfile };

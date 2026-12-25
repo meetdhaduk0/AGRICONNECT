@@ -2,6 +2,11 @@ const MAP = {
   pending: ['Pending approval', 'badge-pending'],
   approved: ['Verified', 'badge-approved'],
   rejected: ['Rejected', 'badge-rejected'],
+  // Products
+  active: ['In stock', 'badge-approved'],
+  low: ['Low stock', 'badge-pending'],
+  soldout: ['Out of stock', 'badge-rejected'],
+  paused: ['Paused', 'badge-paused'],
 };
 
 export default function StatusBadge({ status }) {

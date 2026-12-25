@@ -19,6 +19,13 @@ const userSchema = new mongoose.Schema(
       state: { type: String, trim: true },
       pincode: { type: String, trim: true, match: [/^\d{6}$/, 'Pincode must be 6 digits'] },
     },
+    // Extra details for farmers
+    farm: {
+      name: { type: String, trim: true, maxlength: [80, 'Farm name is too long'] },
+      sizeAcres: { type: Number, min: [0, 'Farm size cannot be negative'], max: [100000, 'Farm size is too large'] },
+      mainCrops: { type: String, trim: true, maxlength: [150, 'Main crops is too long'] },
+      about: { type: String, trim: true, maxlength: [400, 'About is too long'] },
+    },
     isVerified: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
    

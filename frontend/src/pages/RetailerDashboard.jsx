@@ -1,15 +1,10 @@
 import DashboardShell from '../components/DashboardShell';
+import ProductSearch from '../components/ProductSearch';
 
 export default function RetailerDashboard() {
   return (
-    <DashboardShell
-      heading="Welcome"
-      intro="Source in bulk directly from farmers."
-      actions={[
-        { label: 'Browse in bulk', note: 'Find farmers with large quantities' },
-        { label: 'Ask for a quote', note: 'Offer your price for big orders' },
-        { label: 'Repeat orders', note: 'Reorder from farmers you trust' },
-      ]}
-    />
+    <DashboardShell title={(name) => `Source in bulk, ${name}`} intro="Large quantities straight from the farm">
+      <ProductSearch />
+    </DashboardShell>
   );
 }

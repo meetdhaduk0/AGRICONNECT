@@ -18,7 +18,10 @@ const errorHandler = (err, req, res, next) => {
     message = 'Session expired or invalid, please log in again';
   } else if (err.name === 'CastError') {
     status = 400;
-    message = 'Invalid ID';
+    message = err.kind === 'ObjectId' ? 'Invalid ID' : `Invalid value for ${err.path}`;
+  } else if (err.type === 'entity.too.large') {
+    status = 413;
+    message = 'The photos are too large. Remove one and try again.';
   }
 
   res.status(status).json({ success: false, message });

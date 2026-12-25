@@ -1,0 +1,27 @@
+.dash.dash-b { max-width: 1200px; padding-top: 1.5rem; }
+.hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding: .9rem 1.25rem; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.hero h1 { margin: 0; font-size: 1.4rem; }
+.hero p { margin: 0; color: var(--muted); font-size: .95rem; }
+.hero-btn { padding: .5rem 1.1rem; border-radius: 99px; background: var(--leaf); color: #fff; font-weight: 600; text-decoration: none; }
+.dash.dash-b { max-width: 1200px; padding-top: 1.5rem; }
+.dash-b .welcome { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; width: fit-content; max-width: 100%; padding: .6rem 1rem; margin: 0 0 1rem; border: 1px solid #bfe0bd; border-radius: 12px; background: #e3f4e1; }
+.dash-b .welcome h1 { margin: 0; font-size: 1.2rem; }
+.dash-b .welcome p { margin: 0; color: var(--muted); font-size: .9rem; }
+.hero-btn { padding: .5rem 1.1rem; border-radius: 99px; background: var(--leaf); color: #fff; font-weight: 600; text-decoration: none; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; margin: 0; }
+.tile { padding: .75rem 1.1rem; border-radius: 14px; background: #ffe3c2; }
+.tile:nth-child(2) { background: #d9efd2; }
+.tile:nth-child(3) { background: #d8e9fb; }
+.tile dd { margin: 0; font: 800 1.5rem var(--heading); }
+.tile dt { margin: 0; }
+.search-bar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 .75rem; }
+.search-bar input, .search-bar select { flex: 1 1 200px; min-width: 0; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; }
+.dash-b .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.dash-b .card { padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.dash-b .card-photo { display: flex; align-items: center; justify-content: center; width: 100%; height: 140px; margin-bottom: .75rem; border-radius: 10px; background: var(--mist); object-fit: cover; font-size: 2.5rem; }
+.dash-b .card h3 { margin: 0 0 .3rem; }
+.dash-b .card p { margin: 0 0 .25rem; color: var(--muted); }
+.dash-b .card strong { font-size: 1.2rem; color: #a84300; }
+.load-more { margin-top: 1rem; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 2rem; }
+.chip { padding: .5rem 1.1rem; border: 1px solid var(--leaf); border-radius: 99px; background: #fff; color: var(--leaf-dark); font-weight: 600; text-decoration: none; }

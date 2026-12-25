@@ -13,6 +13,9 @@ import Unauthorized from './pages/Unauthorized';
 import NotFound from './pages/NotFound';
 import AdminFarmers from './pages/AdminFarmers';
 import Profile from './pages/Profile';
+import MyProducts from './pages/MyProducts';
+import ProductForm from './pages/ProductForm';
+import Market from './pages/Market';
 
 // /dashboard sends each user to the dashboard of their own role
 function DashboardRedirect() {
@@ -41,6 +44,10 @@ export default function App() {
         <Route path="/dashboard/retailer" element={<ProtectedRoute roles={['retailer']}><RetailerDashboard /></ProtectedRoute>} />
         <Route path="/dashboard/admin" element={<ProtectedRoute roles={['admin']}><AdminDashboard /></ProtectedRoute>} />
         <Route path="/dashboard/admin/farmers" element={<ProtectedRoute roles={['admin']}><AdminFarmers /></ProtectedRoute>} />
+        <Route path="/farmer/products" element={<ProtectedRoute roles={['farmer']}><MyProducts /></ProtectedRoute>} />
+        <Route path="/farmer/products/new" element={<ProtectedRoute roles={['farmer']}><ProductForm /></ProtectedRoute>} />
+        <Route path="/farmer/products/:id/edit" element={<ProtectedRoute roles={['farmer']}><ProductForm /></ProtectedRoute>} />
+        <Route path="/market" element={<ProtectedRoute roles={['customer', 'retailer']}><Market /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
 
         <Route path="/unauthorized" element={<Unauthorized />} />
